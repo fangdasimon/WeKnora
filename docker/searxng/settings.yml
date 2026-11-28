@@ -42,8 +42,13 @@ search:
     - json
 
 outgoing:
-  request_timeout: 6.0
-  max_request_timeout: 10.0
+  request_timeout: 8.0
+  max_request_timeout: 12.0
   pool_connections: 100
   pool_maxsize: 20
   enable_http2: true
+  # Direct egress from this host stalls on large search response pages, so
+  # engine traffic goes through the host's HTTP proxy (Clash 127.0.0.1:7897,
+  # reachable from the container as host.docker.internal).
+  proxies:
+    all://: http://host.docker.internal:7897
