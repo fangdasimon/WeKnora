@@ -25,6 +25,11 @@ services:
       # For remote deployment, set this to the remote App's service port.
       - APP_PORT=${APP_BACKEND_PORT:-8080}
       - APP_SCHEME=${APP_SCHEME:-http}
+    volumes:
+      # 用仓库模板覆盖镜像内模板：模板已改为 resolver + 变量 proxy_pass，
+      # 后端容器重建换 IP 后 nginx 会自动按 Docker DNS 重新解析（10s 缓存），
+      # 不再需要手动重启 frontend。
+      - ./frontend/nginx.conf:/etc/nginx/templates/default.conf.template:ro
     # NOTE: If using a remote App backend, comment out or remove the depends_on
     # block below and set APP_HOST/APP_BACKEND_PORT/APP_SCHEME in your .env file.
     depends_on:
